@@ -25,4 +25,4 @@ IN HOMEY AND BEYOND
 Standard window covering (up / pause / down), recognised as a shutter by Apple Home through HomeKit bridges, Google and Alexa. Flows: action "control the shutter" (up, pause, down), trigger "the shutter goes up / stops / goes down", and trigger "a DiO frame is received" to use any DiO button. Settings: travel time (60 s by default, after which the shutter is considered stopped) and relaying of the wall pause.
 
 HARDWARE
-Tested with the DiO Connected Home wireless shutter switch (ref. 54714, chacon.com) and a DiO 1.0 roller shutter micro-module. Requires 433 MHz: Homey Pro, or Homey Bridge with Homey Self-Hosted Server. Independent community app, not affiliated with DiO or Chacon. Source code and details: github.com/ptiyannou/homey-dio-volets
+Tested with the DiO Connected Home wireless shutter switch (ref. 54714, chacon.com) and DiO 1.0 roller shutter micro-modules, including ref. 54754 (model EJLR-1000). Requires 433 MHz: Homey Pro, or Homey Bridge with Homey Self-Hosted Server. Independent community app, not affiliated with DiO or Chacon. Source code and details: github.com/ptiyannou/homey-dio-volets
