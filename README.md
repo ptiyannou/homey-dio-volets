@@ -12,9 +12,11 @@ L'app officielle DiO ne connaît que « allumé / éteint » : Homey ne peut ni 
 
 - **Déclencheur de flow « Une trame DiO est reçue »** avec les jetons adresse, canal, groupe, commande et trame brute. Sert à voir ce que chaque touche envoie.
 - **Appareil « Volet DiO (commande murale) »**, classe `windowcoverings`, capacité `windowcoverings_state` (haut / inactif / bas).
-  - Appui sur la commande murale : l'état de l'appareil suit.
-  - Appui sur ⏸ : la trame de pause est apprise et réutilisée quand Homey met le volet sur « inactif ».
-  - Tant que la pause n'est pas apprise, « inactif » renvoie la dernière commande (le module s'arrête).
+  - Le micromodule DiO 1.0 **ignore la trame de pause** : il s'arrête quand il reçoit une seconde fois la commande de son sens de marche. « Inactif » renvoie donc la dernière commande si le volet est en marche.
+  - Quand ⏸ est pressé sur la commande murale, Homey renvoie la dernière commande : la touche pause arrête enfin le volet (réglage « Relayer la pause »).
+  - L'app suit le mouvement supposé (pas de retour d'état du module) ; après la « durée de course » (60 s par défaut), le volet est considéré arrêté.
+
+Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ = état 0, ⏸ = trame 36 bits avec le 3ᵉ symbole à la place de l'état et niveau 8.
 
 ## Installation sur SHS
 
