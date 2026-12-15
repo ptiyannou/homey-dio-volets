@@ -11,7 +11,7 @@ L'app officielle DiO ne connaît que « allumé / éteint » : Homey ne peut ni 
 ## Fonctionnement
 
 - **Déclencheur de flow « Une trame DiO est reçue »** avec les jetons adresse, canal, groupe, commande et trame brute. Sert à voir ce que chaque touche envoie.
-- **Appareil « Volet DiO (commande murale) »**, classe `windowcoverings`, contrôle propre `volet_commande` (monter / pause / descendre) : la valeur `stop` affiche une vraie icône pause, contrairement à « inactif » du contrôle standard.
+- **Appareil « Volet DiO (commande murale) »**, classe `windowcoverings`, contrôle `volet_commande` (monter / pause / descendre) et un bouton **⏸ Pause** séparé : Homey dessine toujours un rond au milieu des contrôles à trois positions, quelle que soit la valeur.
   - Flows : action « Commander le volet » (monter / mettre en pause / descendre) et déclencheur « Le volet monte / s'arrête / descend ».
   - Le micromodule DiO 1.0 **ignore la trame de pause** : il s'arrête quand il reçoit une seconde fois la commande de son sens de marche. « Pause » renvoie donc la dernière commande si le volet est en marche.
   - Quand ⏸ est pressé sur la commande murale, Homey renvoie la dernière commande : la touche pause arrête enfin le volet (réglage « Relayer la pause »).
@@ -20,6 +20,22 @@ L'app officielle DiO ne connaît que « allumé / éteint » : Homey ne peut ni 
 Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ = état 0, ⏸ = trame 36 bits avec le 3ᵉ symbole à la place de l'état et niveau 8.
 
 - **Plusieurs commandes murales** : un appareil par commande (adresse + canal). Pour en ajouter une, appuyer sur ▲ de cette commande puis *Ajouter un appareil* ; seules les nouvelles sont proposées. La touche de groupe d'une télécommande agit sur tous ses canaux.
+
+## Matériel testé
+
+- **Commande murale** : DiO Connected Home « Interrupteur sans fil pour volet » (433 MHz, DiO 1.0, touches ▲ ⏸ ▼, sur pile), compatible avec tous les récepteurs DiO.
+- **Récepteur** : micromodule DiO 1.0 pour volet roulant, encastré dans la boîte murale.
+- **Homey** : Homey SHS + Homey Bridge (radio 433 MHz), décembre 2026.
+
+## Le problème de la pause et sa résolution
+
+1. **Symptôme** : dans Homey, l'app DiO officielle ne voit les modules que comme des prises allumé / éteint (montée / descente). Aucune commande de pause : pour arrêter le volet, il fallait renvoyer la même commande. Appairée comme « Télécommande DiO 1.0 », la commande murale ne déclenchait rien sur ⏸.
+2. **Cause côté Homey** : ⏸ envoie une trame de **36 bits** où l'état est remplacé par le **3ᵉ symbole** du protocole DiO (celui des variateurs), avec un niveau 8. Le pilote télécommande de l'app DiO ne décode que les trames allumé / éteint de 32 bits et ignore celle-ci. Trames réelles (adresse 8462, canal 0) :
+   - ▲ `00000000000010000100001110010000`
+   - ⏸ `000000000000100001000011100200001000`
+   - ▼ `00000000000010000100001110000000`
+3. **Cause côté module** : en rejouant la trame de pause depuis Homey, le volet ne s'arrêtait pas. Le micromodule **ignore la trame de pause** ; il s'arrête quand il reçoit **une seconde fois la commande de son sens de marche**.
+4. **Résolution** : cette app décode les trois trames, suit le sens de marche du volet et, pour mettre en pause, **renvoie la dernière commande**. Elle relaie aussi la touche ⏸ de la commande murale : quand Homey l'entend, il renvoie la dernière commande, et la touche pause arrête enfin le volet. Testé et validé le 15 décembre 2026.
 
 ## Installation sur SHS
 

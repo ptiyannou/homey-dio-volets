@@ -1,6 +1,6 @@
 {
   "id": "fr.ptiyannou.diovolets",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -104,6 +104,18 @@
           }
         }
       ]
+    },
+    "volet_pause": {
+      "type": "boolean",
+      "title": {
+        "en": "Pause",
+        "fr": "Pause"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/pause.svg",
+      "insights": false
     }
   },
   "flow": {
@@ -277,7 +289,8 @@
       },
       "class": "windowcoverings",
       "capabilities": [
-        "volet_commande"
+        "volet_commande",
+        "volet_pause"
       ],
       "platforms": [
         "local"
