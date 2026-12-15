@@ -15,7 +15,7 @@ class VoletDevice extends Homey.Device {
     // Migration depuis la 0.2.0 (contrôle standard des volets).
     if (this.hasCapability('windowcoverings_state')) await this.removeCapability('windowcoverings_state');
     if (!this.hasCapability(CAP)) await this.addCapability(CAP);
-    if (!this.hasCapability('volet_pause')) await this.addCapability('volet_pause');
+    if (this.hasCapability('volet_pause')) await this.removeCapability('volet_pause');
     if (this.getCapabilityValue(CAP) === null) await this.setCapabilityValue(CAP, 'stop');
 
     this.motion = new MotionTracker(() => this.getSetting('travel_time') || 60);
@@ -25,8 +25,6 @@ class VoletDevice extends Homey.Device {
       await this.send(value);
       await this.changeTrigger.trigger(this, {}, { commande: value });
     });
-    // Bouton ⏸ séparé : Homey impose le rond au milieu du contrôle ▲ ○ ▼.
-    this.registerCapabilityListener('volet_pause', () => this.command('stop'));
     this.onFrame = (frame) => {
       const { address, unit } = this.getData();
       if (frame.address !== address || frame.command === 'inconnue') return;
