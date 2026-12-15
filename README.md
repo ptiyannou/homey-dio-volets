@@ -23,6 +23,8 @@ Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ =
 
 ## Matériel testé
 
+![Interrupteur sans fil pour volet DiO, réf. 54714](docs/dio-54714.png)
+
 - **Commande murale** : [DiO Connected Home « Interrupteur sans fil pour volet », réf. 54714](https://chacon.com/fr/products/interrupteur-sans-fil-dio-17) (433 MHz, DiO 1.0, montée / arrêt / descente, pile CR2032), compatible avec tous les récepteurs DiO. Fabricant : [Chacon / DiO](https://chacon.com/fr).
 - **Récepteur** : micromodule DiO 1.0 pour volet roulant, encastré dans la boîte murale.
 - **Homey** : Homey SHS + Homey Bridge (radio 433 MHz), décembre 2026.
@@ -54,7 +56,7 @@ Aucune dépendance npm : le module `homey` est fourni par Homey.
 
 ## Visuels
 
-Photos de l'app : produit DiO 54714, issues de la [fiche produit Chacon](https://chacon.com/fr/products/interrupteur-sans-fil-dio-17).
+Photo de l'interrupteur DiO 54714 ci-dessus : [fiche produit Chacon](https://chacon.com/fr/products/interrupteur-sans-fil-dio-17).
 
 ## Licence
 
