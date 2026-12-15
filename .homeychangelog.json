@@ -10,5 +10,9 @@
   "0.9.0": {
     "en": "New pairing mode for shutters not yet paired with a wall switch: Homey creates its own code and teaches it to the module. Associate a wall switch later from the device's Repair menu.",
     "fr": "Nouveau mode d'ajout pour les volets pas encore appairés à une commande murale : Homey crée son propre code et l'apprend au module. Association d'une commande murale ensuite via le menu Réparer du volet."
+  },
+  "0.9.1": {
+    "en": "Not-yet-paired mode: the module's LED confirms the code (the shutter does not move), then test up / down before adding the shutter.",
+    "fr": "Mode « pas encore appairés » : le voyant du module confirme le code (le volet ne bouge pas), puis test ▲ / ▼ avant d'ajouter le volet."
   }
 }
