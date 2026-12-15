@@ -43,7 +43,7 @@ Maintenir le bouton d'apprentissage du module 6 à 10 secondes jusqu'à ce que l
 
 ## Matériel testé
 
-![Interrupteur sans fil pour volet DiO, réf. 54714](docs/dio-54714.png)
+![Micromodule volet DiO 1.0 et interrupteur sans fil pour volet DiO, réf. 54714](docs/dio-materiel.png)
 
 - **Commande murale** : [DiO Connected Home « Interrupteur sans fil pour volet », réf. 54714](https://chacon.com/fr/products/interrupteur-sans-fil-dio-17) (433 MHz, DiO 1.0, montée / arrêt / descente, pile CR2032), compatible avec tous les récepteurs DiO. Fabricant : [Chacon / DiO](https://chacon.com/fr).
 - **Récepteur** : micromodule DiO 1.0 pour volet roulant, encastré dans la boîte murale.
