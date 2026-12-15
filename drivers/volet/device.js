@@ -31,10 +31,11 @@ class VoletDevice extends Homey.Device {
       await this.changeTrigger.trigger(this, {}, { commande });
     });
     this.onFrame = (frame) => {
-      const { address, unit } = this.getData();
-      if (frame.address !== address || frame.command === 'inconnue') return;
-      // Touche de groupe : vaut pour tous les canaux de cette télécommande.
-      if (!frame.group && frame.unit !== unit) return;
+      if (frame.command === 'inconnue') return;
+      // Le code du volet, plus les commandes murales associées ensuite.
+      // Touche de groupe : vaut pour tous les canaux d'une télécommande.
+      const match = this.codes().some((c) => c.address === frame.address && (frame.group || c.unit === frame.unit));
+      if (!match) return;
       // Ignorer l'écho de nos propres émissions.
       if (frame.raw === this.lastTx.raw && Date.now() - this.lastTx.at < 2000) return;
       this.handleFrame(frame).catch((err) => this.error('frame', err));
@@ -49,8 +50,27 @@ class VoletDevice extends Homey.Device {
 
   async onDeleted() {
     await this.onUninit();
+    for (const { address, unit } of this.codes()) this.homey.app.forgetRemote(address, unit);
+  }
+
+  // Code avec lequel Homey émet, puis commandes murales associées (écoutées seulement).
+  codes() {
     const { address, unit } = this.getData();
-    this.homey.app.forgetRemote(address, unit);
+    return [{ address, unit }, ...(this.getStoreValue('linked') || [])];
+  }
+
+  async linkRemote(address, unit) {
+    const linked = this.getStoreValue('linked') || [];
+    if (this.codes().some((c) => c.address === address && c.unit === unit)) return false;
+    linked.push({ address, unit });
+    await this.setStoreValue('linked', linked);
+    this.log(`Commande murale associée : adresse ${address}, canal ${unit}`);
+    return true;
+  }
+
+  async unlinkRemotes() {
+    for (const { address, unit } of this.getStoreValue('linked') || []) this.homey.app.forgetRemote(address, unit);
+    await this.setStoreValue('linked', []);
   }
 
   // Commande depuis une carte de flow.

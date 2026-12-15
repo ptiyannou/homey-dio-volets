@@ -1,0 +1,57 @@
+<div class="homey-form">
+  <h1 class="homey-title">Volet pas encore appairé</h1>
+  <p class="homey-subtitle">À utiliser quand le volet et la commande murale ne sont pas encore appairés. Homey crée son propre code et l'apprend au module.</p>
+  <ol>
+    <li>Mets le module du volet en mode apprentissage (bouton du module, voir la notice DiO).</li>
+    <li>Dans les secondes qui suivent, appuie sur « Envoyer ▲ ».</li>
+    <li>Le volet doit monter : le module a appris le code de Homey.</li>
+  </ol>
+  <p id="code"></p>
+  <button class="homey-button-primary-full" id="send">Envoyer ▲</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="confirm" style="display:none">
+    <p><strong>Le volet a-t-il bougé ?</strong></p>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="name">Nom du volet</label>
+      <input class="homey-form-input" id="name" value="Volet DiO" autocomplete="off">
+    </div>
+    <button class="homey-button-primary-full" id="yes">Oui, ajouter ce volet</button>
+    <button class="homey-button-secondary-full" id="no">Non, réessayer</button>
+  </div>
+</div>
+<script>
+Homey.setTitle('DiO Volets');
+let code = null;
+const status = document.getElementById('status');
+Homey.emit('generate', {}).then((c) => {
+  code = c;
+  document.getElementById('code').textContent = 'Code créé par Homey : adresse ' + c.address + ', canal ' + c.unit + '.';
+}).catch((e) => { status.textContent = e.message || String(e); });
+document.getElementById('send').addEventListener('click', async () => {
+  status.textContent = 'Envoi…';
+  try {
+    await Homey.emit('send', { state: 'up' });
+    status.textContent = 'Envoyé.';
+    document.getElementById('confirm').style.display = '';
+  } catch (e) { status.textContent = e.message || String(e); }
+});
+document.getElementById('no').addEventListener('click', () => {
+  document.getElementById('confirm').style.display = 'none';
+  status.textContent = 'Remets le module en mode apprentissage, puis appuie à nouveau sur « Envoyer ▲ ».';
+});
+document.getElementById('yes').addEventListener('click', async () => {
+  if (!code) return;
+  const button = document.getElementById('yes');
+  button.disabled = true;
+  try {
+    await Homey.createDevice({
+      name: document.getElementById('name').value.trim() || 'Volet DiO',
+      data: { id: 'homey-' + code.address + '-' + code.unit, address: code.address, unit: code.unit },
+    });
+    await Homey.done();
+  } catch (e) {
+    status.textContent = e.message || String(e);
+    button.disabled = false;
+  }
+});
+</script>

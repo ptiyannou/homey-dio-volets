@@ -1,0 +1,13 @@
+<div class="homey-form">
+  <h1 class="homey-title">Ajouter un volet DiO</h1>
+  <p class="homey-subtitle">Ta commande murale pilote-t-elle déjà ce volet ?</p>
+  <button class="homey-button-primary-full" id="paired">Oui, ma commande murale pilote déjà le volet</button>
+  <p>Homey écoute la commande murale et réutilise son code.</p>
+  <button class="homey-button-secondary-full" id="new">Non, volet et commande murale pas encore appairés</button>
+  <p>Homey crée son propre code et l'apprend au module du volet. Tu pourras associer une commande murale ensuite.</p>
+</div>
+<script>
+Homey.setTitle('DiO Volets');
+document.getElementById('paired').addEventListener('click', () => Homey.showView('learn'));
+document.getElementById('new').addEventListener('click', () => Homey.showView('create'));
+</script>

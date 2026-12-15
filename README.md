@@ -19,7 +19,21 @@ L'app officielle DiO ne connaît que « allumé / éteint » : Homey ne peut ni 
 
 Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ = état 0, ⏸ = trame 36 bits avec le 3ᵉ symbole à la place de l'état et niveau 8.
 
-- **Plusieurs commandes murales** : un appareil par commande (adresse + canal). Pour en ajouter une : *Ajouter un appareil* → *DiO Volets*, puis appuyer sur ▲ de la commande quand la fenêtre d'ajout écoute ; une commande déjà ajoutée est signalée. Supprimer le volet efface aussi ce qui a été mémorisé de sa commande. La touche de groupe d'une télécommande agit sur tous ses canaux.
+- **Plusieurs commandes murales** : un appareil par commande (adresse + canal). Supprimer le volet efface aussi ce qui a été mémorisé de ses commandes. La touche de groupe d'une télécommande agit sur tous ses canaux.
+
+## Ajouter un volet : deux modes
+
+*Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*, puis choisir :
+
+1. **« Oui, ma commande murale pilote déjà le volet »** : le module et la commande murale sont **déjà appairés** (la commande murale fait monter et descendre le volet). Appuyer sur ▲ de la commande murale pendant que la fenêtre écoute : Homey reprend son code. Une commande déjà ajoutée est signalée.
+2. **« Non, volet et commande murale pas encore appairés »** : à utiliser quand le module n'a encore **aucune commande appairée** (module neuf ou réinitialisé). Homey crée son propre code et l'apprend au module :
+   - mettre le module en mode apprentissage (voir sa notice, en général bouton du module ou coupure / remise du courant) ;
+   - dans les secondes qui suivent, appuyer sur « Envoyer ▲ » : Homey émet son code ;
+   - si le volet a bougé, répondre « Oui » : l'appareil est créé. Sinon, recommencer.
+
+### Associer une commande murale plus tard
+
+Sur un volet créé avec le mode 2, la commande murale peut être appairée au module ensuite (procédure DiO habituelle), puis associée dans Homey : réglages de l'appareil → *Réparer* → *Associer une commande murale*, appuyer sur ▲ de la commande, puis « Associer cette commande ». L'état du volet suit alors la commande murale et ⏸ est relayé. « Oublier les commandes associées » les retire.
 
 ## Matériel testé
 
@@ -50,7 +64,7 @@ homey app validate --level debug
 homey app install
 ```
 
-Ajout d'un volet : *Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*, puis appuyer sur ▲ de la commande murale pendant que la fenêtre écoute.
+Ajout d'un volet : voir « Ajouter un volet : deux modes » ci-dessus.
 
 Aucune dépendance npm : le module `homey` est fourni par Homey.
 

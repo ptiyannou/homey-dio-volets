@@ -42,3 +42,17 @@ test('adresse maximale sur 26 bits', () => {
   const max = 2 ** 26 - 1;
   assert.strictEqual(decode(encode({ address: max, unit: 15, state: 0 })).address, max);
 });
+
+test('code Homey : adresse 26 bits libre, hors adresses connues', () => {
+  const { randomAddress } = require('../lib/dio');
+  let n = 0;
+  const seq = [0.5, 0.5, 0.25];
+  const rng = () => seq[n++];
+  const first = randomAddress([], () => 0.5);
+  const a = randomAddress([first], rng);
+  assert.notStrictEqual(a, first);
+  assert.ok(a >= 1 && a < 2 ** 26 - 1);
+  const f = decode(encode({ address: a, unit: 0, state: 1 }));
+  assert.strictEqual(f.address, a);
+  assert.strictEqual(f.command, 'on');
+});

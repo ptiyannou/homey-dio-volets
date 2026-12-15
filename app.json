@@ -1,6 +1,6 @@
 {
   "id": "fr.ptiyannou.diovolets",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -256,7 +256,13 @@
       },
       "pair": [
         {
+          "id": "choose"
+        },
+        {
           "id": "learn"
+        },
+        {
+          "id": "create"
         }
       ],
       "settings": [
@@ -287,6 +293,11 @@
             "fr": "Quand ⏸ est pressé sur la commande murale, Homey renvoie la dernière commande pour arrêter le module."
           },
           "value": true
+        }
+      ],
+      "repair": [
+        {
+          "id": "link"
         }
       ]
     }
