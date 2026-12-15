@@ -22,5 +22,9 @@
   "0.9.3": {
     "en": "Not-yet-paired mode now pairs the wall switch in the same wizard, so the shutter is added with its wall switch. Repair menu explains how to pair a new wall switch to the module and Homey in one press.",
     "fr": "Le mode « pas encore appairés » appaire aussi la commande murale dans le même assistant : le volet est ajouté avec sa commande. Le menu Réparer explique comment appairer une nouvelle commande au module et à Homey en un seul appui."
+  },
+  "0.9.4": {
+    "en": "New app image: photos of the DiO module and wall switch.",
+    "fr": "Nouvelle image de l'app : photos du module DiO et de la commande murale."
   }
 }
