@@ -14,5 +14,9 @@
   "0.9.1": {
     "en": "Not-yet-paired mode: the module's LED confirms the code (the shutter does not move), then test up / down before adding the shutter.",
     "fr": "Mode « pas encore appairés » : le voyant du module confirme le code (le volet ne bouge pas), puis test ▲ / ▼ avant d'ajouter le volet."
+  },
+  "0.9.2": {
+    "en": "Clearer pairing choice screen: short button labels that are no longer cut off.",
+    "fr": "Écran de choix plus clair à l'ajout : libellés de boutons courts, qui ne sont plus coupés."
   }
 }

@@ -25,8 +25,8 @@ Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ =
 
 *Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*, puis choisir :
 
-1. **« Oui, ma commande murale pilote déjà le volet »** : le module et la commande murale sont **déjà appairés** (la commande murale fait monter et descendre le volet). Appuyer sur ▲ de la commande murale pendant que la fenêtre écoute : Homey reprend son code. Une commande déjà ajoutée est signalée.
-2. **« Non, volet et commande murale pas encore appairés »** : à utiliser quand le module n'a encore **aucune commande appairée** (module neuf ou réinitialisé). Homey crée son propre code et l'apprend au module :
+1. **« Oui, déjà appairés »** : le module et la commande murale sont **déjà appairés** (la commande murale fait monter et descendre le volet). Appuyer sur ▲ de la commande murale pendant que la fenêtre écoute : Homey reprend son code. Une commande déjà ajoutée est signalée.
+2. **« Non, pas encore appairés »** : à utiliser quand le module n'a encore **aucune commande appairée** (module neuf ou réinitialisé). Homey crée son propre code et l'apprend au module :
    - mettre le module en mode apprentissage (voir sa notice, en général bouton du module ou coupure / remise du courant) ;
    - dans les secondes qui suivent, appuyer sur « Envoyer le code » : Homey émet son code ;
    - le **voyant du module** confirme l'apprentissage (le volet ne bouge pas à ce moment-là) ;
