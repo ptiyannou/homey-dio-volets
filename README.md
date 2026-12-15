@@ -37,6 +37,10 @@ Homey ne crée qu'**un seul appareil par volet** : les commandes murales sont ra
 
 Réglages du volet → *Réparer* → *Associer une commande murale*. Commande déjà appairée au module : appuyer sur son ▲. Commande pas encore appairée : mettre d'abord le module en apprentissage, puis appuyer sur ▲ de la commande (le module et Homey l'apprennent en même temps). Puis « Associer cette commande ». L'écran liste les commandes associées ; « Oublier les commandes associées » les retire.
 
+## Réinitialiser un module
+
+Maintenir le bouton d'apprentissage du module 6 à 10 secondes jusqu'à ce que le voyant clignote vite, puis appuyer brièvement : le module oublie toutes ses commandes (procédure Chacon). Supprimer ensuite le volet dans Homey, puis le rajouter avec « Non, pas encore appairés ».
+
 ## Matériel testé
 
 ![Interrupteur sans fil pour volet DiO, réf. 54714](docs/dio-54714.png)
