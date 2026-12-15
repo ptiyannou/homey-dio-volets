@@ -1,0 +1,172 @@
+{
+  "id": "fr.ptiyannou.diovolets",
+  "version": "0.1.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "DiO Shutters",
+    "fr": "DiO Volets"
+  },
+  "description": {
+    "en": "Up, stop and down for DiO 1.0 shutter modules, learned from the wall remote",
+    "fr": "Montée, stop et descente des modules de volet DiO 1.0, appris depuis la commande murale"
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [
+    "homey:wireless:433"
+  ],
+  "author": {
+    "name": "yann baillet"
+  },
+  "brandColor": "#1E6FD9",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "homepage": "https://github.com/ptiyannou/homey-dio-volets",
+  "support": "https://github.com/ptiyannou/homey-dio-volets/issues",
+  "signals": {
+    "433": {
+      "dio": {
+        "sof": [
+          224,
+          2888
+        ],
+        "eof": [
+          244
+        ],
+        "words": [
+          [
+            244,
+            326,
+            244,
+            1400
+          ],
+          [
+            244,
+            1400,
+            244,
+            326
+          ],
+          [
+            244,
+            326,
+            244,
+            326
+          ]
+        ],
+        "interval": 10826,
+        "sensitivity": 0.5,
+        "repetitions": 6,
+        "minimalLength": 32,
+        "maximalLength": 36
+      }
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "frame_received",
+        "title": {
+          "en": "A DiO frame is received",
+          "fr": "Une trame DiO est reçue"
+        },
+        "hint": {
+          "en": "Fires for every DiO 1.0 frame heard on 433 MHz",
+          "fr": "Se déclenche pour chaque trame DiO 1.0 entendue sur 433 MHz"
+        },
+        "tokens": [
+          {
+            "name": "address",
+            "type": "number",
+            "title": {
+              "en": "Address",
+              "fr": "Adresse"
+            },
+            "example": 12345678
+          },
+          {
+            "name": "unit",
+            "type": "number",
+            "title": {
+              "en": "Unit",
+              "fr": "Canal"
+            },
+            "example": 0
+          },
+          {
+            "name": "group",
+            "type": "boolean",
+            "title": {
+              "en": "Group",
+              "fr": "Groupe"
+            },
+            "example": false
+          },
+          {
+            "name": "command",
+            "type": "string",
+            "title": {
+              "en": "Command",
+              "fr": "Commande"
+            },
+            "example": "on"
+          },
+          {
+            "name": "raw",
+            "type": "string",
+            "title": {
+              "en": "Raw frame",
+              "fr": "Trame brute"
+            },
+            "example": "0101"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "volet",
+      "name": {
+        "en": "DiO shutter (wall remote)",
+        "fr": "Volet DiO (commande murale)"
+      },
+      "class": "windowcoverings",
+      "capabilities": [
+        "windowcoverings_state"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "rf433"
+      ],
+      "images": {
+        "small": "/drivers/volet/assets/images/small.png",
+        "large": "/drivers/volet/assets/images/large.png",
+        "xlarge": "/drivers/volet/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ]
+}
