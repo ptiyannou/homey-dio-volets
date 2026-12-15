@@ -37,7 +37,7 @@ class DioVoletsApp extends Homey.App {
 
     this.log('Trame reçue', JSON.stringify(frame));
     this.frames.unshift({ ...frame, at: new Date().toISOString() });
-    this.frames = this.frames.slice(0, 30);
+    this.frames = this.frames.slice(0, 100);
     this.homey.settings.set('frames', this.frames);
     this.events.emit('frame', frame);
 

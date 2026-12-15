@@ -4,18 +4,32 @@ const Homey = require('homey');
 const { encode } = require('../../lib/dio');
 const { MotionTracker } = require('../../lib/motion');
 
+const CAP = 'volet_commande'; // up / stop / down (la valeur « stop » donne l'icône pause)
+
 // Le micromodule DiO 1.0 ignore la trame de pause : il s'arrête quand il reçoit
 // une seconde fois la commande de son sens de marche. L'app s'en sert pour
 // offrir un vrai « stop » dans Homey, et pour rendre utile la touche ⏸ de la commande murale.
 class VoletDevice extends Homey.Device {
 
   async onInit() {
+    // Migration depuis la 0.2.0 (contrôle standard des volets).
+    if (this.hasCapability('windowcoverings_state')) await this.removeCapability('windowcoverings_state');
+    if (this.hasCapability('volet_pause')) await this.removeCapability('volet_pause');
+    if (!this.hasCapability(CAP)) await this.addCapability(CAP);
+    if (this.getCapabilityValue(CAP) === null) await this.setCapabilityValue(CAP, 'stop');
+
     this.motion = new MotionTracker(() => this.getSetting('travel_time') || 60);
     this.lastTx = { raw: null, at: 0 };
-    this.registerCapabilityListener('windowcoverings_state', (value) => this.send(value));
+    this.changeTrigger = this.homey.flow.getDeviceTriggerCard('volet_change');
+    this.registerCapabilityListener(CAP, async (value) => {
+      await this.send(value);
+      await this.changeTrigger.trigger(this, {}, { commande: value });
+    });
     this.onFrame = (frame) => {
       const { address, unit } = this.getData();
-      if (frame.group || frame.address !== address || frame.unit !== unit) return;
+      if (frame.address !== address || frame.command === 'inconnue') return;
+      // Touche de groupe : vaut pour tous les canaux de cette télécommande.
+      if (!frame.group && frame.unit !== unit) return;
       // Ignorer l'écho de nos propres émissions.
       if (frame.raw === this.lastTx.raw && Date.now() - this.lastTx.at < 2000) return;
       this.handleFrame(frame).catch((err) => this.error('frame', err));
@@ -32,8 +46,16 @@ class VoletDevice extends Homey.Device {
     await this.onUninit();
   }
 
+  // Commande depuis une carte de flow.
+  async command(value) {
+    await this.send(value);
+    await this.setCapabilityValue(CAP, value);
+    await this.changeTrigger.trigger(this, {}, { commande: value });
+  }
+
   // Trame venant de la commande murale.
   async handleFrame(frame) {
+    let value;
     if (frame.isStop) {
       const dir = this.motion.moving;
       if (dir && this.getSetting('relay_pause') !== false) {
@@ -41,13 +63,15 @@ class VoletDevice extends Homey.Device {
         await this.transmitDir(dir);
       }
       this.motion.stop();
-      await this.setCapabilityValue('windowcoverings_state', 'idle');
+      value = 'stop';
+    } else if (frame.state === 0 || frame.state === 1) {
+      const dir = frame.state === 1 ? 'up' : 'down';
+      value = this.motion.command(dir) === 'stopped' ? 'stop' : dir;
+    } else {
       return;
     }
-    if (frame.state !== 0 && frame.state !== 1) return;
-    const dir = frame.state === 1 ? 'up' : 'down';
-    const result = this.motion.command(dir);
-    await this.setCapabilityValue('windowcoverings_state', result === 'stopped' ? 'idle' : dir);
+    await this.setCapabilityValue(CAP, value);
+    await this.changeTrigger.trigger(this, {}, { commande: value });
   }
 
   // Commande venant de Homey.
@@ -60,7 +84,7 @@ class VoletDevice extends Homey.Device {
     }
     const dir = this.motion.moving;
     if (!dir) {
-      this.log('Stop demandé mais le volet est déjà arrêté : rien à envoyer');
+      this.log('Pause demandée mais le volet est déjà arrêté : rien à envoyer');
       return;
     }
     await this.transmitDir(dir);

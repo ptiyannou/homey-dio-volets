@@ -1,6 +1,6 @@
 {
   "id": "fr.ptiyannou.diovolets",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -70,6 +70,42 @@
       }
     }
   },
+  "capabilities": {
+    "volet_commande": {
+      "type": "enum",
+      "title": {
+        "en": "Shutter",
+        "fr": "Volet"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "ternary",
+      "insights": false,
+      "values": [
+        {
+          "id": "up",
+          "title": {
+            "en": "Up",
+            "fr": "Monter"
+          }
+        },
+        {
+          "id": "stop",
+          "title": {
+            "en": "Pause",
+            "fr": "Pause"
+          }
+        },
+        {
+          "id": "down",
+          "title": {
+            "en": "Down",
+            "fr": "Descendre"
+          }
+        }
+      ]
+    }
+  },
   "flow": {
     "triggers": [
       {
@@ -129,6 +165,106 @@
             "example": "0101"
           }
         ]
+      },
+      {
+        "id": "volet_change",
+        "title": {
+          "en": "The shutter changed",
+          "fr": "Le volet a changé"
+        },
+        "titleFormatted": {
+          "en": "The shutter [[commande]]",
+          "fr": "Le volet [[commande]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=volet"
+          },
+          {
+            "type": "dropdown",
+            "name": "commande",
+            "title": {
+              "en": "Command",
+              "fr": "Commande"
+            },
+            "values": [
+              {
+                "id": "up",
+                "label": {
+                  "en": "goes up",
+                  "fr": "monte"
+                }
+              },
+              {
+                "id": "stop",
+                "label": {
+                  "en": "stops",
+                  "fr": "s'arrête"
+                }
+              },
+              {
+                "id": "down",
+                "label": {
+                  "en": "goes down",
+                  "fr": "descend"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "commander",
+        "title": {
+          "en": "Control the shutter",
+          "fr": "Commander le volet"
+        },
+        "titleFormatted": {
+          "en": "[[commande]] the shutter",
+          "fr": "[[commande]] le volet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=volet"
+          },
+          {
+            "type": "dropdown",
+            "name": "commande",
+            "title": {
+              "en": "Command",
+              "fr": "Commande"
+            },
+            "values": [
+              {
+                "id": "up",
+                "label": {
+                  "en": "Raise",
+                  "fr": "Monter"
+                }
+              },
+              {
+                "id": "stop",
+                "label": {
+                  "en": "Pause",
+                  "fr": "Mettre en pause"
+                }
+              },
+              {
+                "id": "down",
+                "label": {
+                  "en": "Lower",
+                  "fr": "Descendre"
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -141,7 +277,7 @@
       },
       "class": "windowcoverings",
       "capabilities": [
-        "windowcoverings_state"
+        "volet_commande"
       ],
       "platforms": [
         "local"
