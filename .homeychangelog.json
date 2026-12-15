@@ -2,5 +2,9 @@
   "0.7.0": {
     "en": "First test release: DiO 1.0 shutters with up, pause and down, live pairing from the wall switch, relayed pause button, Flow cards.",
     "fr": "Première version de test : volets DiO 1.0 avec montée, pause et descente, ajout en direct depuis la commande murale, touche pause relayée, cartes Flow."
+  },
+  "1.0.0": {
+    "en": "First stable release: DiO 1.0 roller shutters with up, pause and down, live pairing from the DiO wireless shutter switch (ref. 54714), relayed pause button, standard window covering, Flow cards.",
+    "fr": "Première version stable : volets DiO 1.0 avec montée, pause et descente, ajout en direct depuis l'interrupteur sans fil pour volet DiO (réf. 54714), touche pause relayée, volet standard, cartes Flow."
   }
 }

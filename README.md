@@ -52,6 +52,10 @@ Ajout d'un volet : *Ajouter un appareil* → *DiO Volets* → *Volet DiO (comman
 
 Aucune dépendance npm : le module `homey` est fourni par Homey.
 
+## Visuels
+
+Photos de l'app : produit DiO 54714, issues de la [fiche produit Chacon](https://chacon.com/fr/products/interrupteur-sans-fil-dio-17).
+
 ## Licence
 
 MIT
