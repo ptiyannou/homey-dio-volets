@@ -1,6 +1,6 @@
 {
   "id": "fr.ptiyannou.diovolets",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -292,15 +292,7 @@
       },
       "pair": [
         {
-          "id": "list_devices",
-          "template": "list_devices",
-          "navigation": {
-            "next": "add_devices"
-          }
-        },
-        {
-          "id": "add_devices",
-          "template": "add_devices"
+          "id": "learn"
         }
       ],
       "settings": [

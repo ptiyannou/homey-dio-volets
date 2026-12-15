@@ -50,6 +50,13 @@ class DioVoletsApp extends Homey.App {
     });
   }
 
+  // Oublie tout ce qui a été entendu d'une commande (appelé à la suppression du volet).
+  forgetRemote(address, unit) {
+    this.frames = this.frames.filter((f) => !(f.address === address && (f.unit === unit || f.group)));
+    this.homey.settings.set('frames', this.frames);
+    this.log(`Commande oubliée : adresse ${address}, canal ${unit}`);
+  }
+
   async transmit(bits) {
     this.log('Émission', bits.join(''));
     await this.signal.tx(bits);

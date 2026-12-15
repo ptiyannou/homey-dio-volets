@@ -19,7 +19,7 @@ L'app officielle DiO ne connaît que « allumé / éteint » : Homey ne peut ni 
 
 Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ = état 0, ⏸ = trame 36 bits avec le 3ᵉ symbole à la place de l'état et niveau 8.
 
-- **Plusieurs commandes murales** : un appareil par commande (adresse + canal). Pour en ajouter une, appuyer sur ▲ de cette commande puis *Ajouter un appareil* ; seules les nouvelles sont proposées. La touche de groupe d'une télécommande agit sur tous ses canaux.
+- **Plusieurs commandes murales** : un appareil par commande (adresse + canal). Pour en ajouter une : *Ajouter un appareil* → *DiO Volets*, puis appuyer sur ▲ de la commande quand la fenêtre d'ajout écoute ; une commande déjà ajoutée est signalée. Supprimer le volet efface aussi ce qui a été mémorisé de sa commande. La touche de groupe d'une télécommande agit sur tous ses canaux.
 
 ## Matériel testé
 
@@ -48,7 +48,7 @@ homey app validate --level debug
 homey app install
 ```
 
-Ajout d'un volet : appuyer sur ▲ puis ⏸ de la commande murale, puis *Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*.
+Ajout d'un volet : *Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*, puis appuyer sur ▲ de la commande murale pendant que la fenêtre écoute.
 
 Aucune dépendance npm : le module `homey` est fourni par Homey.
 

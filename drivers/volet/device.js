@@ -44,6 +44,8 @@ class VoletDevice extends Homey.Device {
 
   async onDeleted() {
     await this.onUninit();
+    const { address, unit } = this.getData();
+    this.homey.app.forgetRemote(address, unit);
   }
 
   // Commande depuis une carte de flow.
