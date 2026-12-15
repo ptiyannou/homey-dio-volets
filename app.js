@@ -50,15 +50,6 @@ class DioVoletsApp extends Homey.App {
     });
   }
 
-  // Attend que la télécommande ait fini de répéter sa trame (silence de quietMs),
-  // pour que l'émission de Homey ne se superpose pas à la sienne.
-  async waitForQuiet(quietMs = 200, maxMs = 1500) {
-    const start = Date.now();
-    while (Date.now() - this.lastAt < quietMs && Date.now() - start < maxMs) {
-      await new Promise((resolve) => setTimeout(resolve, 40));
-    }
-  }
-
   async transmit(bits) {
     this.log('Émission', bits.join(''));
     await this.signal.tx(bits);
