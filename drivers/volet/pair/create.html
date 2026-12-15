@@ -1,48 +1,73 @@
 <style>
   button { white-space: normal; height: auto; min-height: 48px; padding: 10px 16px; line-height: 1.3; margin-top: 8px; }
+  .step { margin-top: 20px; }
 </style>
 <div class="homey-form">
   <h1 class="homey-title">Volet pas encore appairé</h1>
-  <p class="homey-subtitle">À utiliser quand le volet et la commande murale ne sont pas encore appairés. Homey crée son propre code et l'apprend au module.</p>
-  <ol>
-    <li>Mets le module du volet en mode apprentissage (bouton du module, voir la notice DiO) : son voyant clignote.</li>
-    <li>Dans les secondes qui suivent, appuie sur « Envoyer le code ».</li>
-    <li>Regarde le voyant du module : il confirme qu'il a appris le code. Le volet, lui, ne bouge pas.</li>
-  </ol>
-  <p id="code"></p>
-  <button class="homey-button-primary-full" id="send">Envoyer le code</button>
-  <p id="status" role="status" aria-live="polite"></p>
-  <div id="test" style="display:none">
-    <p><strong>Teste le volet</strong></p>
+  <p class="homey-subtitle">Homey crée son propre code et l'apprend au module, puis tu peux appairer la commande murale dans la foulée.</p>
+
+  <div id="step1">
+    <p><strong>1. Code de Homey</strong></p>
+    <ol>
+      <li>Mets le module du volet en mode apprentissage (bouton du module, voir la notice DiO) : son voyant clignote.</li>
+      <li>Dans les secondes qui suivent, appuie sur « Envoyer le code ».</li>
+      <li>Regarde le voyant du module : il confirme qu'il a appris le code. Le volet, lui, ne bouge pas.</li>
+    </ol>
+    <p id="code"></p>
+    <button class="homey-button-primary-full" id="send">Envoyer le code</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="step2" class="step" style="display:none">
+    <p><strong>2. Test depuis Homey</strong></p>
     <p>Appuie sur ▲ ou ▼. Un 2ᵉ appui dans le même sens arrête le volet.</p>
     <button class="homey-button-secondary-full" id="up">▲ Monter</button>
     <button class="homey-button-secondary-full" id="down">▼ Descendre</button>
     <p id="teststatus" role="status" aria-live="polite"></p>
+    <button class="homey-button-primary-full" id="works">Ça marche, continuer</button>
+    <button class="homey-button-secondary-full" id="retry">Ça ne marche pas, réessayer</button>
+  </div>
+
+  <div id="step3" class="step" style="display:none">
+    <p><strong>3. Commande murale</strong></p>
+    <ol>
+      <li>Remets le module en mode apprentissage.</li>
+      <li>Appuie sur ▲ de la commande murale : le module l'apprend, et Homey la reconnaît en même temps.</li>
+      <li>Vérifie ensuite que la commande murale fait monter et descendre le volet.</li>
+    </ol>
+    <p id="remotestatus" role="status" aria-live="polite">En écoute de la commande murale…</p>
     <div class="homey-form-group">
       <label class="homey-form-label" for="name">Nom du volet</label>
       <input class="homey-form-input" id="name" value="Volet DiO" autocomplete="off">
     </div>
-    <button class="homey-button-primary-full" id="yes">Ça marche, ajouter ce volet</button>
-    <button class="homey-button-secondary-full" id="no">Ça ne marche pas, réessayer</button>
+    <button class="homey-button-primary-full" id="add" style="display:none">Ajouter ce volet avec sa commande murale</button>
+    <button class="homey-button-secondary-full" id="addalone">Pas de commande murale, ajouter quand même</button>
   </div>
 </div>
 <script>
 Homey.setTitle('DiO Volets');
 let code = null;
+let remote = null;
+let step3 = false;
+const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
 const status = document.getElementById('status');
+const testStatus = document.getElementById('teststatus');
+const remoteStatus = document.getElementById('remotestatus');
+
 Homey.emit('generate', {}).then((c) => {
   code = c;
   document.getElementById('code').textContent = 'Code créé par Homey : adresse ' + c.address + ', canal ' + c.unit + '.';
 }).catch((e) => { status.textContent = e.message || String(e); });
+
 document.getElementById('send').addEventListener('click', async () => {
   status.textContent = 'Envoi…';
   try {
     await Homey.emit('send', { state: 'up' });
     status.textContent = 'Code envoyé. Si le voyant du module a confirmé, teste le volet ci-dessous.';
-    document.getElementById('test').style.display = '';
+    show('step2', true);
   } catch (e) { status.textContent = e.message || String(e); }
 });
-const testStatus = document.getElementById('teststatus');
+
 for (const [id, state, label] of [['up', 'up', '▲'], ['down', 'down', '▼']]) {
   document.getElementById(id).addEventListener('click', async () => {
     try {
@@ -51,24 +76,45 @@ for (const [id, state, label] of [['up', 'up', '▲'], ['down', 'down', '▼']])
     } catch (e) { testStatus.textContent = e.message || String(e); }
   });
 }
-document.getElementById('no').addEventListener('click', () => {
-  document.getElementById('test').style.display = 'none';
+
+document.getElementById('retry').addEventListener('click', () => {
+  show('step2', false);
   testStatus.textContent = '';
   status.textContent = 'Remets le module en mode apprentissage, puis appuie à nouveau sur « Envoyer le code ».';
 });
-document.getElementById('yes').addEventListener('click', async () => {
+
+document.getElementById('works').addEventListener('click', () => {
+  show('step1', false);
+  show('step2', false);
+  show('step3', true);
+  step3 = true;
+});
+
+// Commande murale entendue pendant l'étape 3 (on ignore l'écho du code de Homey).
+Homey.on('found', (found) => {
+  if (!step3 || (code && found.address === code.address)) return;
+  remote = found;
+  remoteStatus.textContent = 'Commande murale reconnue : adresse ' + found.address + ', canal ' + found.unit + '. Vérifie qu\'elle pilote le volet, puis ajoute-le.';
+  show('add', true);
+});
+Homey.on('known', (msg) => { if (step3) remoteStatus.textContent = msg; });
+
+async function add(withRemote) {
   if (!code) return;
-  const button = document.getElementById('yes');
-  button.disabled = true;
+  const buttons = [document.getElementById('add'), document.getElementById('addalone')];
+  buttons.forEach((b) => { b.disabled = true; });
   try {
     await Homey.createDevice({
       name: document.getElementById('name').value.trim() || 'Volet DiO',
       data: { id: 'homey-' + code.address + '-' + code.unit, address: code.address, unit: code.unit },
+      store: { linked: withRemote && remote ? [{ address: remote.address, unit: remote.unit }] : [] },
     });
     await Homey.done();
   } catch (e) {
-    status.textContent = e.message || String(e);
-    button.disabled = false;
+    remoteStatus.textContent = e.message || String(e);
+    buttons.forEach((b) => { b.disabled = false; });
   }
-});
+}
+document.getElementById('add').addEventListener('click', () => add(true));
+document.getElementById('addalone').addEventListener('click', () => add(false));
 </script>

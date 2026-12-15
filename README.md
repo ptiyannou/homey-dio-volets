@@ -19,23 +19,23 @@ L'app officielle DiO ne connaît que « allumé / éteint » : Homey ne peut ni 
 
 Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ = état 0, ⏸ = trame 36 bits avec le 3ᵉ symbole à la place de l'état et niveau 8.
 
-- **Plusieurs commandes murales** : un appareil par commande (adresse + canal). Supprimer le volet efface aussi ce qui a été mémorisé de ses commandes. La touche de groupe d'une télécommande agit sur tous ses canaux.
+- **Plusieurs commandes murales** : un volet peut avoir plusieurs commandes associées (menu *Réparer*). Supprimer le volet efface aussi ce qui a été mémorisé de ses commandes. La touche de groupe d'une télécommande agit sur tous ses canaux.
 
 ## Ajouter un volet : deux modes
 
 *Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*, puis choisir :
 
 1. **« Oui, déjà appairés »** : le module et la commande murale sont **déjà appairés** (la commande murale fait monter et descendre le volet). Appuyer sur ▲ de la commande murale pendant que la fenêtre écoute : Homey reprend son code. Une commande déjà ajoutée est signalée.
-2. **« Non, pas encore appairés »** : à utiliser quand le module n'a encore **aucune commande appairée** (module neuf ou réinitialisé). Homey crée son propre code et l'apprend au module :
-   - mettre le module en mode apprentissage (voir sa notice, en général bouton du module ou coupure / remise du courant) ;
-   - dans les secondes qui suivent, appuyer sur « Envoyer le code » : Homey émet son code ;
-   - le **voyant du module** confirme l'apprentissage (le volet ne bouge pas à ce moment-là) ;
-   - tester avec les boutons ▲ et ▼ de l'écran (un 2ᵉ appui dans le même sens arrête le volet) ;
-   - « Ça marche, ajouter ce volet » crée l'appareil ; sinon « Ça ne marche pas, réessayer ».
+2. **« Non, pas encore appairés »** : à utiliser quand le module n'a encore **aucune commande appairée** (module neuf ou réinitialisé). Un seul assistant, en trois étapes :
+   1. **Code de Homey** : mettre le module en mode apprentissage, puis appuyer sur « Envoyer le code ». Le **voyant du module** confirme l'apprentissage (le volet ne bouge pas à ce moment-là).
+   2. **Test depuis Homey** : boutons ▲ et ▼ (un 2ᵉ appui dans le même sens arrête le volet), puis « Ça marche, continuer » ou « Ça ne marche pas, réessayer ».
+   3. **Commande murale** : remettre le module en apprentissage et appuyer sur ▲ de la commande murale. Ce seul appui l'apprend au module, et Homey la reconnaît en même temps. « Ajouter ce volet avec sa commande murale » crée le volet, commande déjà associée. Sans commande murale : « Pas de commande murale, ajouter quand même ».
+
+Homey ne crée qu'**un seul appareil par volet** : les commandes murales sont rangées dans le volet (« commandes associées »), pas en appareils séparés. Apple Home et les flows ne voient que le volet, dont l'état suit Homey comme la commande murale.
 
 ### Associer une commande murale plus tard
 
-Sur un volet créé avec le mode 2, la commande murale peut être appairée au module ensuite (procédure DiO habituelle), puis associée dans Homey : réglages de l'appareil → *Réparer* → *Associer une commande murale*, appuyer sur ▲ de la commande, puis « Associer cette commande ». L'état du volet suit alors la commande murale et ⏸ est relayé. « Oublier les commandes associées » les retire.
+Réglages du volet → *Réparer* → *Associer une commande murale*. Commande déjà appairée au module : appuyer sur son ▲. Commande pas encore appairée : mettre d'abord le module en apprentissage, puis appuyer sur ▲ de la commande (le module et Homey l'apprennent en même temps). Puis « Associer cette commande ». L'écran liste les commandes associées ; « Oublier les commandes associées » les retire.
 
 ## Matériel testé
 

@@ -18,5 +18,9 @@
   "0.9.2": {
     "en": "Clearer pairing choice screen: short button labels that are no longer cut off.",
     "fr": "Écran de choix plus clair à l'ajout : libellés de boutons courts, qui ne sont plus coupés."
+  },
+  "0.9.3": {
+    "en": "Not-yet-paired mode now pairs the wall switch in the same wizard, so the shutter is added with its wall switch. Repair menu explains how to pair a new wall switch to the module and Homey in one press.",
+    "fr": "Le mode « pas encore appairés » appaire aussi la commande murale dans le même assistant : le volet est ajouté avec sa commande. Le menu Réparer explique comment appairer une nouvelle commande au module et à Homey en un seul appui."
   }
 }
