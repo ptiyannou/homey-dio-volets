@@ -59,6 +59,7 @@ class VoletDevice extends Homey.Device {
     if (frame.isStop) {
       const dir = this.motion.moving;
       if (dir && this.getSetting('relay_pause') !== false) {
+        await this.homey.app.waitForQuiet();
         this.log('⏸ sur la commande murale : Homey renvoie', dir);
         await this.transmitDir(dir);
       }
