@@ -4,7 +4,11 @@ const Homey = require('homey');
 const { encode } = require('../../lib/dio');
 const { MotionTracker } = require('../../lib/motion');
 
-const CAP = 'volet_commande'; // up / stop / down (la valeur « stop » donne l'icône pause)
+// Contrôle standard des volets (reconnu par Apple Home via les ponts HomeKit) :
+// up / idle / down, « idle » = pause. Les cartes de flow parlent de up / stop / down.
+const CAP = 'windowcoverings_state';
+const toCap = (v) => (v === 'stop' ? 'idle' : v);
+const fromCap = (v) => (v === 'idle' ? 'stop' : v);
 
 // Le micromodule DiO 1.0 ignore la trame de pause : il s'arrête quand il reçoit
 // une seconde fois la commande de son sens de marche. L'app s'en sert pour
@@ -12,18 +16,19 @@ const CAP = 'volet_commande'; // up / stop / down (la valeur « stop » donne l'
 class VoletDevice extends Homey.Device {
 
   async onInit() {
-    // Migration depuis la 0.2.0 (contrôle standard des volets).
-    if (this.hasCapability('windowcoverings_state')) await this.removeCapability('windowcoverings_state');
-    if (!this.hasCapability(CAP)) await this.addCapability(CAP);
+    // Migration depuis les 0.3.0 à 0.6.x (contrôle maison).
+    if (this.hasCapability('volet_commande')) await this.removeCapability('volet_commande');
     if (this.hasCapability('volet_pause')) await this.removeCapability('volet_pause');
-    if (this.getCapabilityValue(CAP) === null) await this.setCapabilityValue(CAP, 'stop');
+    if (!this.hasCapability(CAP)) await this.addCapability(CAP);
+    if (this.getCapabilityValue(CAP) === null) await this.setCapabilityValue(CAP, 'idle');
 
     this.motion = new MotionTracker(() => this.getSetting('travel_time') || 60);
     this.lastTx = { raw: null, at: 0 };
     this.changeTrigger = this.homey.flow.getDeviceTriggerCard('volet_change');
     this.registerCapabilityListener(CAP, async (value) => {
-      await this.send(value);
-      await this.changeTrigger.trigger(this, {}, { commande: value });
+      const commande = fromCap(value);
+      await this.send(commande);
+      await this.changeTrigger.trigger(this, {}, { commande });
     });
     this.onFrame = (frame) => {
       const { address, unit } = this.getData();
@@ -51,7 +56,7 @@ class VoletDevice extends Homey.Device {
   // Commande depuis une carte de flow.
   async command(value) {
     await this.send(value);
-    await this.setCapabilityValue(CAP, value);
+    await this.setCapabilityValue(CAP, toCap(value));
     await this.changeTrigger.trigger(this, {}, { commande: value });
   }
 
@@ -72,7 +77,7 @@ class VoletDevice extends Homey.Device {
     } else {
       return;
     }
-    await this.setCapabilityValue(CAP, value);
+    await this.setCapabilityValue(CAP, toCap(value));
     await this.changeTrigger.trigger(this, {}, { commande: value });
   }
 

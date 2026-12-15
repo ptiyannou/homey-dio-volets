@@ -1,6 +1,6 @@
 {
   "id": "fr.ptiyannou.diovolets",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -68,42 +68,6 @@
         "minimalLength": 32,
         "maximalLength": 36
       }
-    }
-  },
-  "capabilities": {
-    "volet_commande": {
-      "type": "enum",
-      "title": {
-        "en": "Shutter",
-        "fr": "Volet"
-      },
-      "getable": true,
-      "setable": true,
-      "uiComponent": "ternary",
-      "insights": false,
-      "values": [
-        {
-          "id": "up",
-          "title": {
-            "en": "Up",
-            "fr": "Monter"
-          }
-        },
-        {
-          "id": "stop",
-          "title": {
-            "en": "Pause",
-            "fr": "Pause"
-          }
-        },
-        {
-          "id": "down",
-          "title": {
-            "en": "Down",
-            "fr": "Descendre"
-          }
-        }
-      ]
     }
   },
   "flow": {
@@ -277,7 +241,7 @@
       },
       "class": "windowcoverings",
       "capabilities": [
-        "volet_commande"
+        "windowcoverings_state"
       ],
       "platforms": [
         "local"
