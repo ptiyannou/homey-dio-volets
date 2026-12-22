@@ -26,5 +26,9 @@
   "0.9.4": {
     "en": "New app image: photos of the DiO module and wall switch.",
     "fr": "Nouvelle image de l'app : photos du module DiO et de la commande murale."
+  },
+  "0.9.5": {
+    "en": "Pairing and repair screens in English and French, real photo of the module, new app image, shorter store description.",
+    "fr": "Écrans d'ajout et de réparation en anglais et en français, vraie photo du module, nouvelle image de l'app, fiche plus courte."
   }
 }

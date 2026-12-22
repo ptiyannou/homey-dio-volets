@@ -41,6 +41,11 @@ Réglages du volet → *Réparer* → *Associer une commande murale*. Commande d
 
 Maintenir le bouton d'apprentissage du module 6 à 10 secondes jusqu'à ce que le voyant clignote vite, puis appuyer brièvement : le module oublie toutes ses commandes (procédure Chacon). Supprimer ensuite le volet dans Homey, puis le rajouter avec « Non, pas encore appairés ».
 
+## Communauté
+
+- Topic en français : https://community.homey.app/t/app-pro-dio-volets-volets-roulants-dio-1-0-avec-une-vraie-touche-pause-version-de-test/163557
+- Topic en anglais : https://community.homey.app/t/app-pro-shs-dio-volets-dio-1-0-roller-shutters-with-a-working-pause-button-test-version/163554
+
 ## Matériel testé
 
 ![Micromodule volet DiO 1.0 et interrupteur sans fil pour volet DiO, réf. 54714](docs/dio-materiel.png)
