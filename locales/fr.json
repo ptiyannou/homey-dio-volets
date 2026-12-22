@@ -51,6 +51,12 @@
     "linked_item": "adresse {{address}} canal {{unit}}",
     "none_linked": "Aucune commande murale associée.",
     "forgotten": "Commandes oubliées.",
-    "no_code": "Aucun code créé"
+    "no_code": "Aucun code créé",
+    "remote_title": "Commande murale DiO seule",
+    "remote_help": "Appuie sur ▲ de la commande murale. Ses touches ▲ ⏸ ▼ serviront de déclencheurs dans tes flows, sans piloter de volet par elles-mêmes.",
+    "remote_name": "Nom de la commande",
+    "remote_default_name": "Commande DiO",
+    "remote_add": "Ajouter cette commande",
+    "remote_known": "Cette commande (adresse {{address}}, canal {{unit}}) est déjà ajoutée."
   }
 }

@@ -51,6 +51,12 @@
     "linked_item": "address {{address}} channel {{unit}}",
     "none_linked": "No wall switch linked.",
     "forgotten": "Switches forgotten.",
-    "no_code": "No code created"
+    "no_code": "No code created",
+    "remote_title": "DiO wall switch only",
+    "remote_help": "Press ▲ on the wall switch. Its ▲ ⏸ ▼ buttons become triggers for your Flows, without controlling a shutter by themselves.",
+    "remote_name": "Switch name",
+    "remote_default_name": "DiO switch",
+    "remote_add": "Add this switch",
+    "remote_known": "This switch (address {{address}}, channel {{unit}}) is already added."
   }
 }

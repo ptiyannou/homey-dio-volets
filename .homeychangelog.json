@@ -30,5 +30,9 @@
   "0.9.5": {
     "en": "Pairing and repair screens in English and French, real photo of the module, new app image, shorter store description.",
     "fr": "Écrans d'ajout et de réparation en anglais et en français, vraie photo du module, nouvelle image de l'app, fiche plus courte."
+  },
+  "0.9.6": {
+    "en": "New supported devices: DiO shutter module ref. 54754, and the DiO wall switch on its own, whose buttons trigger your Flows.",
+    "fr": "Nouveaux appareils : module volet DiO réf. 54754, et la commande murale DiO seule, dont les touches déclenchent vos flows."
   }
 }

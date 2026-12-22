@@ -1,0 +1,18 @@
+<style>
+  .choice { white-space: normal; height: auto; min-height: 48px; padding: 10px 16px; line-height: 1.3; margin-top: 16px; }
+</style>
+<div class="homey-form">
+  <h1 class="homey-title" data-t="choose_title"></h1>
+  <p class="homey-subtitle" data-t="choose_question"></p>
+  <button class="homey-button-primary-full choice" id="paired" data-t="choose_yes"></button>
+  <p data-t="choose_yes_help"></p>
+  <button class="homey-button-secondary-full choice" id="new" data-t="choose_no"></button>
+  <p data-t="choose_no_help"></p>
+</div>
+<script>
+const t = (k, v = {}) => Object.keys(v).reduce((s, n) => s.split("{{" + n + "}}").join(v[n]), Homey.__("pair." + k));
+document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+Homey.setTitle(t("title"));
+document.getElementById('paired').addEventListener('click', () => Homey.showView('learn'));
+document.getElementById('new').addEventListener('click', () => Homey.showView('create'));
+</script>

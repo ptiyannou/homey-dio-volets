@@ -3,6 +3,9 @@
 const Homey = require('homey');
 const { encode, randomAddress } = require('../../lib/dio');
 
+// Drivers de volets : même fonctionnement, seuls le nom et la photo du module changent.
+const SHUTTER_DRIVERS = ['volet', 'volet_54754'];
+
 class VoletDriver extends Homey.Driver {
 
   async onInit() {
@@ -12,10 +15,17 @@ class VoletDriver extends Homey.Driver {
       .registerRunListener(({ commande }, state) => commande === state.commande);
   }
 
+  // Tous les volets de l'app, quel que soit le modèle de module.
+  shutterDevices() {
+    return SHUTTER_DRIVERS.flatMap((id) => {
+      try { return this.homey.drivers.getDriver(id).getDevices(); } catch (err) { return []; }
+    });
+  }
+
   // Toutes les adresses déjà utilisées (volets ajoutés, commandes associées, trames entendues).
   knownAddresses() {
     const list = this.homey.app.frames.map((f) => f.address);
-    for (const d of this.getDevices()) list.push(...d.codes().map((c) => c.address));
+    for (const d of this.shutterDevices()) list.push(...d.codes().map((c) => c.address));
     return list;
   }
 
@@ -36,7 +46,7 @@ class VoletDriver extends Homey.Driver {
   }
 
   isTaken(address, unit) {
-    return this.getDevices().some((d) => d.codes().some((c) => c.address === address && c.unit === unit));
+    return this.shutterDevices().some((d) => d.codes().some((c) => c.address === address && c.unit === unit));
   }
 
   async onPair(session) {

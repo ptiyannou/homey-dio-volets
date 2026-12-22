@@ -1,6 +1,6 @@
 {
   "name": "fr.ptiyannou.diovolets",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "private": true,
   "description": "Homey SDK 3 app: up, stop and down for DiO 1.0 shutter modules",
   "main": "app.js",

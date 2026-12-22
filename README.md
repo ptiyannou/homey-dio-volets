@@ -21,9 +21,13 @@ Trames observées (commande murale réelle) : ▲ = trame 32 bits état 1, ▼ =
 
 - **Plusieurs commandes murales** : un volet peut avoir plusieurs commandes associées (menu *Réparer*). Supprimer le volet efface aussi ce qui a été mémorisé de ses commandes. La touche de groupe d'une télécommande agit sur tous ses canaux.
 
+## Commande murale seule
+
+*Ajouter un appareil* → *DiO Volets* → *Commande murale DiO (boutons pour flows)*, puis appuyer sur ▲ de la commande. Ses touches ▲ ⏸ ▼ deviennent un déclencheur de flow (« La touche … est pressée »). Elle ne pilote aucun volet par elle-même : pour qu'une commande murale suive un volet, on l'associe au volet (ajout ou menu *Réparer*).
+
 ## Ajouter un volet : deux modes
 
-*Ajouter un appareil* → *DiO Volets* → *Volet DiO (commande murale)*, puis choisir :
+*Ajouter un appareil* → *DiO Volets* → *Module volet DiO 1.0* (ou *Module volet DiO réf. 54754*), puis choisir :
 
 1. **« Oui, déjà appairés »** : le module et la commande murale sont **déjà appairés** (la commande murale fait monter et descendre le volet). Appuyer sur ▲ de la commande murale pendant que la fenêtre écoute : Homey reprend son code. Une commande déjà ajoutée est signalée.
 2. **« Non, pas encore appairés »** : à utiliser quand le module n'a encore **aucune commande appairée** (module neuf ou réinitialisé). Un seul assistant, en trois étapes :

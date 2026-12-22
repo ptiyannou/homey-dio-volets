@@ -1,6 +1,6 @@
 {
   "id": "fr.ptiyannou.diovolets",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -145,7 +145,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=volet"
+            "filter": "driver_id=volet|volet_54754"
           },
           {
             "type": "dropdown",
@@ -179,6 +179,66 @@
             ]
           }
         ]
+      },
+      {
+        "id": "telecommande_touche",
+        "title": {
+          "en": "A button is pressed",
+          "fr": "Une touche est pressée"
+        },
+        "titleFormatted": {
+          "en": "The [[touche]] button is pressed",
+          "fr": "La touche [[touche]] est pressée"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=telecommande"
+          },
+          {
+            "type": "dropdown",
+            "name": "touche",
+            "title": {
+              "en": "Button",
+              "fr": "Touche"
+            },
+            "values": [
+              {
+                "id": "up",
+                "label": {
+                  "en": "▲ up",
+                  "fr": "▲ montée"
+                }
+              },
+              {
+                "id": "stop",
+                "label": {
+                  "en": "⏸ pause",
+                  "fr": "⏸ pause"
+                }
+              },
+              {
+                "id": "down",
+                "label": {
+                  "en": "▼ down",
+                  "fr": "▼ descente"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "touche",
+            "type": "string",
+            "title": {
+              "en": "Button",
+              "fr": "Touche"
+            },
+            "example": "up"
+          }
+        ]
       }
     ],
     "actions": [
@@ -196,7 +256,7 @@
           {
             "type": "device",
             "name": "device",
-            "filter": "driver_id=volet"
+            "filter": "driver_id=volet|volet_54754"
           },
           {
             "type": "dropdown",
@@ -237,8 +297,8 @@
     {
       "id": "volet",
       "name": {
-        "en": "DiO shutter (wall remote)",
-        "fr": "Volet DiO (commande murale)"
+        "en": "DiO 1.0 shutter module",
+        "fr": "Module volet DiO 1.0"
       },
       "class": "windowcoverings",
       "capabilities": [
@@ -299,6 +359,99 @@
       "repair": [
         {
           "id": "link"
+        }
+      ]
+    },
+    {
+      "id": "volet_54754",
+      "name": {
+        "en": "DiO shutter module ref. 54754",
+        "fr": "Module volet DiO réf. 54754"
+      },
+      "class": "windowcoverings",
+      "capabilities": [
+        "windowcoverings_state"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "rf433"
+      ],
+      "images": {
+        "small": "/drivers/volet_54754/assets/images/small.png",
+        "large": "/drivers/volet_54754/assets/images/large.png",
+        "xlarge": "/drivers/volet_54754/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "choose"
+        },
+        {
+          "id": "learn"
+        },
+        {
+          "id": "create"
+        }
+      ],
+      "settings": [
+        {
+          "id": "travel_time",
+          "type": "number",
+          "label": {
+            "en": "Travel time (s)",
+            "fr": "Durée de course (s)"
+          },
+          "hint": {
+            "en": "Time for a full up or down run. After that the shutter is considered stopped.",
+            "fr": "Temps d'une montée ou descente complète. Au-delà, le volet est considéré arrêté."
+          },
+          "value": 60,
+          "min": 5,
+          "max": 300
+        },
+        {
+          "id": "relay_pause",
+          "type": "checkbox",
+          "label": {
+            "en": "Relay the wall remote pause",
+            "fr": "Relayer la pause de la commande murale"
+          },
+          "hint": {
+            "en": "When ⏸ is pressed on the wall remote, Homey resends the last command to stop the module.",
+            "fr": "Quand ⏸ est pressé sur la commande murale, Homey renvoie la dernière commande pour arrêter le module."
+          },
+          "value": true
+        }
+      ],
+      "repair": [
+        {
+          "id": "link"
+        }
+      ]
+    },
+    {
+      "id": "telecommande",
+      "name": {
+        "en": "DiO wall switch (Flow buttons)",
+        "fr": "Commande murale DiO (boutons pour flows)"
+      },
+      "class": "remote",
+      "capabilities": [],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "rf433"
+      ],
+      "images": {
+        "small": "/drivers/telecommande/assets/images/small.png",
+        "large": "/drivers/telecommande/assets/images/large.png",
+        "xlarge": "/drivers/telecommande/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "learn"
         }
       ]
     }

@@ -1,0 +1,41 @@
+<div class="homey-form">
+  <h1 class="homey-title" data-t="remote_title"></h1>
+  <p class="homey-subtitle" data-t="remote_help"></p>
+  <p id="status" role="status" aria-live="polite" data-t="listening"></p>
+  <div class="homey-form-group" id="found" style="display:none">
+    <label class="homey-form-label" for="name" data-t="remote_name"></label>
+    <input class="homey-form-input" id="name" value="" autocomplete="off">
+  </div>
+  <button class="homey-button-primary-full" id="add" style="display:none" data-t="remote_add"></button>
+</div>
+<script>
+const t = (k, v = {}) => Object.keys(v).reduce((s, n) => s.split("{{" + n + "}}").join(v[n]), Homey.__("pair." + k));
+document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+Homey.setTitle(t("title"));
+let code = null;
+const status = document.getElementById('status');
+const defaultName = () => t('remote_default_name') + ' ' + code.address + '-' + code.unit;
+Homey.on('found', (found) => {
+  code = found;
+  status.textContent = t('detected', found);
+  document.getElementById('name').value = defaultName();
+  document.getElementById('found').style.display = '';
+  document.getElementById('add').style.display = '';
+});
+Homey.on('known', (found) => { status.textContent = t('remote_known', found); });
+document.getElementById('add').addEventListener('click', async () => {
+  if (!code) return;
+  const button = document.getElementById('add');
+  button.disabled = true;
+  try {
+    await Homey.createDevice({
+      name: document.getElementById('name').value.trim() || defaultName(),
+      data: { id: 'remote-' + code.address + '-' + code.unit, address: code.address, unit: code.unit },
+    });
+    await Homey.done();
+  } catch (error) {
+    status.textContent = error.message || String(error);
+    button.disabled = false;
+  }
+});
+</script>
