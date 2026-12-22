@@ -1,32 +1,35 @@
 <div class="homey-form">
-  <h1 class="homey-title">Commande murale déjà appairée</h1>
-  <p class="homey-subtitle">Appuie maintenant sur ▲ de la commande murale qui pilote ce volet.</p>
-  <p id="status" role="status" aria-live="polite">En écoute…</p>
+  <h1 class="homey-title" data-t="learn_title"></h1>
+  <p class="homey-subtitle" data-t="learn_help"></p>
+  <p id="status" role="status" aria-live="polite" data-t="listening"></p>
   <div class="homey-form-group" id="found" style="display:none">
-    <label class="homey-form-label" for="name">Nom du volet</label>
+    <label class="homey-form-label" for="name" data-t="name"></label>
     <input class="homey-form-input" id="name" value="" autocomplete="off">
   </div>
-  <button class="homey-button-primary-full" id="add" style="display:none">Ajouter ce volet</button>
+  <button class="homey-button-primary-full" id="add" style="display:none" data-t="add"></button>
 </div>
 <script>
-Homey.setTitle('DiO Volets');
+const t = (k, v = {}) => Object.keys(v).reduce((s, n) => s.split("{{" + n + "}}").join(v[n]), Homey.__("pair." + k));
+document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+Homey.setTitle(t("title"));
 let code = null;
 const status = document.getElementById('status');
+const defaultName = () => t('default_name') + ' ' + code.address + '-' + code.unit;
 Homey.on('found', (found) => {
   code = found;
-  status.textContent = 'Commande détectée : adresse ' + found.address + ', canal ' + found.unit + '.';
-  document.getElementById('name').value = 'Volet DiO ' + found.address + '-' + found.unit;
+  status.textContent = t('detected', found);
+  document.getElementById('name').value = defaultName();
   document.getElementById('found').style.display = '';
   document.getElementById('add').style.display = '';
 });
-Homey.on('known', (msg) => { status.textContent = msg; });
+Homey.on('known', (found) => { status.textContent = t('known', found); });
 document.getElementById('add').addEventListener('click', async () => {
   if (!code) return;
   const button = document.getElementById('add');
   button.disabled = true;
   try {
     await Homey.createDevice({
-      name: document.getElementById('name').value.trim() || ('Volet DiO ' + code.address + '-' + code.unit),
+      name: document.getElementById('name').value.trim() || defaultName(),
       data: { id: code.address + '-' + code.unit, address: code.address, unit: code.unit },
     });
     await Homey.done();

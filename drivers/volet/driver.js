@@ -24,7 +24,7 @@ class VoletDriver extends Homey.Driver {
     const onFrame = (frame) => {
       if (frame.group || frame.command !== 'on') return;
       if (isTaken(frame.address, frame.unit)) {
-        session.emit('known', `Cette commande (adresse ${frame.address}, canal ${frame.unit}) est déjà utilisée. Appuie sur ▲ d'une autre commande.`).catch(() => {});
+        session.emit('known', { address: frame.address, unit: frame.unit }).catch(() => {});
         return;
       }
       session.emit('found', { address: frame.address, unit: frame.unit }).catch(() => {});
@@ -50,7 +50,7 @@ class VoletDriver extends Homey.Driver {
       return created;
     });
     session.setHandler('send', async ({ state }) => {
-      if (!created) throw new Error('Aucun code créé');
+      if (!created) throw new Error(this.homey.__('pair.no_code'));
       await this.homey.app.transmit(encode({ ...created, state: state === 'down' ? 0 : 1 }));
     });
   }
