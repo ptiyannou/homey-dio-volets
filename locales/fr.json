@@ -52,6 +52,7 @@
     "none_linked": "Aucune commande murale associée.",
     "forgotten": "Commandes oubliées.",
     "no_code": "Aucun code créé",
+    "invalid_code": "Code de commande murale invalide",
     "remote_title": "Commande murale DiO seule",
     "remote_help": "Appuie sur ▲ de la commande murale. Ses touches ▲ ⏸ ▼ serviront de déclencheurs dans tes flows, sans piloter de volet par elles-mêmes.",
     "remote_name": "Nom de la commande",

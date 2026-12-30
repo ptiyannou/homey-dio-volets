@@ -68,8 +68,8 @@ class VoletDriver extends Homey.Driver {
   // Menu « Réparer » du volet : associer une commande murale déjà appairée au module.
   async onRepair(session, device) {
     this.listenForUp(session, (a, u) => this.isTaken(a, u));
-    session.setHandler('link', async ({ address, unit }) => device.linkRemote(address, unit));
-    session.setHandler('linked', async () => device.getStoreValue('linked') || []);
+    session.setHandler('link', async (code) => device.linkRemote(code?.address, code?.unit));
+    session.setHandler('linked', async () => device.linkedCodes());
     session.setHandler('unlink_all', async () => device.unlinkRemotes());
   }
 

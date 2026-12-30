@@ -1,7 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
-const { encode } = require('../../lib/dio');
+const { encode, isValidCode } = require('../../lib/dio');
 const { MotionTracker } = require('../../lib/motion');
 
 // Contrôle standard des volets (reconnu par Apple Home via les ponts HomeKit) :
@@ -56,11 +56,18 @@ class VoletDevice extends Homey.Device {
   // Code avec lequel Homey émet, puis commandes murales associées (écoutées seulement).
   codes() {
     const { address, unit } = this.getData();
-    return [{ address, unit }, ...(this.getStoreValue('linked') || [])];
+    return [{ address, unit }, ...this.linkedCodes()];
+  }
+
+  // Commandes murales associées ; une entrée mal formée est ignorée.
+  linkedCodes() {
+    const linked = this.getStoreValue('linked');
+    return Array.isArray(linked) ? linked.filter(isValidCode) : [];
   }
 
   async linkRemote(address, unit) {
-    const linked = this.getStoreValue('linked') || [];
+    if (!isValidCode({ address, unit })) throw new Error(this.homey.__('pair.invalid_code'));
+    const linked = this.linkedCodes();
     if (this.codes().some((c) => c.address === address && c.unit === unit)) return false;
     linked.push({ address, unit });
     await this.setStoreValue('linked', linked);
@@ -69,7 +76,7 @@ class VoletDevice extends Homey.Device {
   }
 
   async unlinkRemotes() {
-    for (const { address, unit } of this.getStoreValue('linked') || []) this.homey.app.forgetRemote(address, unit);
+    for (const { address, unit } of this.linkedCodes()) this.homey.app.forgetRemote(address, unit);
     await this.setStoreValue('linked', []);
   }
 

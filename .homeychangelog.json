@@ -34,5 +34,9 @@
   "0.9.6": {
     "en": "New supported devices: DiO shutter module ref. 54754, and the DiO wall switch on its own, whose buttons trigger your Flows.",
     "fr": "Nouveaux appareils : module volet DiO réf. 54754, et la commande murale DiO seule, dont les touches déclenchent vos flows."
+  },
+  "1.0.0": {
+    "en": "First stable release: new app image, and stricter checks when associating a wall switch from the Repair menu.",
+    "fr": "Première version stable : nouvelle image de l'app et contrôle renforcé à l'association d'une commande murale depuis le menu Réparer."
   }
 }
